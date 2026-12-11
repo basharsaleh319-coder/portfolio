@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ROOT ACCESS | تطوير البرمجيات والأمن السيبراني</title>
+    <style>
+        :root {
+            --bg-dark: #070b12;
+            --card-bg: #101726;
+            --primary: #00f2fe;
+            --secondary: #00ff87;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --border-color: #1f2937;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        header {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 1px;
+            direction: ltr;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .lang-btn {
+            background: transparent;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .lang-btn:hover {
+            background: rgba(0, 242, 254, 0.1);
+        }
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero p {
+            color: var(--text-muted);
+            max-width: 680px;
+            margin: 0 auto 30px;
+            font-size: 1.1rem;
+        }
+        .btn {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            color: #05080f;
+            padding: 12px 26px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3);
+        }
+        .btn-outline {
+            display: inline-block;
+            background: var(--card-bg);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            padding: 12px 22px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.2s;
+            direction: ltr;
+        }
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 50px 0 30px;
+            color: var(--primary);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 50px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 10px;
+            border: 1px solid var(--border-color);
+            transition: border-color 0.3s, transform 0.2s;
+        }
+        .card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        .card h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+        .skills-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 60px;
+            direction: ltr;
+        }
+        .skill-tag {
+            background-color: #162033;
+            color: var(--secondary);
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            border: 1px solid #25334d;
+        }
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="logo">&lt;ROOT_ACCESS /&gt;</div>
+            <div class="header-actions">
+                <button id="langToggle" class="lang-btn" onclick="toggleLanguage()">English</button>
+                <a href="#contact" class="btn" data-ar="تواصل معي" data-en="Contact Me">تواصل معي</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1 data-ar=" تطوير البرمجيات والأمن السيبراني" data-en=" Software Development & Cybersecurity">بشار صالح | تطوير البرمجيات والأمن السيبراني</h1>
+            <p data-ar="أساعد أصحاب المشاريع، الشركات، والمؤسسات التعليمية على بناء مواقع وتطبيقات ويب سريعة وعصرية، مع ضمان أعلى معايير الحماية وتأمين البيانات من الثغرات." data-en="I help businesses, startups, and educational institutions build fast, modern web applications while ensuring top-tier security and protecting data from vulnerabilities.">أساعد أصحاب المشاريع، الشركات، والمؤسسات التعليمية على بناء مواقع وتطبيقات ويب سريعة وعصرية، مع ضمان أعلى معايير الحماية وتأمين البيانات من الثغرات.</p>
+            <a href="#services" class="btn" data-ar="استكشف خدماتي" data-en="Explore Services">استكشف خدماتي</a>
+        </section>
+
+        <h2 class="section-title" data-ar="المهارات والتقنيات" data-en="Skills & Technologies">المهارات والتقنيات</h2>
+        <div class="skills-list">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">C#</span>
+            <span class="skill-tag">HTML5 & CSS3</span>
+            <span class="skill-tag">Linux Administration</span>
+            <span class="skill-tag">Network Security & Nmap</span>
+            <span class="skill-tag">Web Vulnerability Assessment</span>
+        </div>
+
+        <h2 id="services" class="section-title" data-ar="الخدمات التي أقدمها" data-en="My Services">الخدمات التي أقدمها</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 data-ar="تصميم وبرمجة المواقع" data-en="Web Design & Development">تصميم وبرمجة المواقع</h3>
+                <p data-ar="بناء صفحات هبوط ومواقع تعريفية متكاملة متوافقة مع الهواتف والحواسيب، بتصميم سريع وتجربة مستخدم سلسة." data-en="Building responsive landing pages and full websites compatible with mobile and desktop, featuring fast performance and smooth UX.">بناء صفحات هبوط ومواقع تعريفية متكاملة متوافقة مع الهواتف والحواسيب، بتصميم سريع وتجربة مستخدم سلسة.</p>
+            </div>
+            <div class="card">
+                <h3 data-ar="فحص وتأمين المواقع" data-en="Web Security & Auditing">فحص وتأمين المواقع</h3>
+                <p data-ar="اختبار المواقع والسيرفرات لاكتشاف الثغرات الأمنية الشائعة، وتقديم حلول عملية لحماية بياناتك وبيانات عملائك." data-en="Testing websites and servers to identify common security vulnerabilities and providing actionable solutions to protect your data.">اختبار المواقع والسيرفرات لاكتشاف الثغرات الأمنية الشائعة، وتقديم حلول عملية لحماية بياناتك وبيانات عملائك.</p>
+            </div>
+            <div class="card">
+                <h3 data-ar="أتمتة المهام والبرمجة الخاصة" data-en="Automation & Custom Scripting">أتمتة المهام والبرمجة الخاصة</h3>
+                <p data-ar="تطوير أدوات وسكربتات بلغة Python لأتمتة المهام المتكررة، تنظيم البيانات، وبناء أنظمة إدارة مخصصة." data-en="Developing custom Python tools and scripts to automate repetitive tasks, organize data, and build tailored management systems.">تطوير أدوات وسكربتات بلغة Python لأتمتة المهام المتكررة، تنظيم البيانات، وبناء أنظمة إدارة مخصصة.</p>
+            </div>
+        </div>
+        <h2 class="section-title" data-ar="أبرز المشاريع" data-en="Featured Projects">أبرز المشاريع</h2>
+        <div class="grid">
+            <div class="card">
+                <h3 data-ar="منصة إدارة التعلم (ROOT ACCESS LMS)" data-en="Learning Management System (ROOT ACCESS LMS)">منصة إدارة التعلم (ROOT ACCESS LMS)</h3>
+                <p data-ar="نظام ويب متكامل لإدارة الفصول الدراسية والجداول التعليمية وتنظيم التواصل بين المعلمين والطلاب بواجهة عصرية." data-en="A comprehensive web system for managing classrooms, educational schedules, and streamlining communication between teachers and students.">نظام ويب متكامل لإدارة الفصول الدراسية والجداول التعليمية وتنظيم التواصل بين المعلمين والطلاب بواجهة عصرية.</p>
+            </div>
+            <div class="card">
+                <h3 data-ar="أدوات فحص الشبكات والأمان" data-en="Network & Security Scanning Tools">أدوات فحص الشبكات والأمان</h3>
+                <p data-ar="مجموعة من السكربتات البرمجية لفحص المنافذ المفتوحة وتحليل استجابة السيرفرات لتعزيز الحماية." data-en="A suite of custom scripts designed to scan open ports and analyze server responses to enhance security.">مجموعة من السكربتات البرمجية لفحص المنافذ المفتوحة وتحليل استجابة السيرفرات لتعزيز الحماية.</p>
+            </div>
+        </div>
+
+        <section id="contact" class="hero" style="padding: 40px 20px;">
+            <h2 data-ar="هل لديك مشروع أو تحتاج لاستشارة تقنية؟" data-en="Have a project or need a technical consultation?">هل لديك مشروع أو تحتاج لاستشارة تقنية؟</h2>
+            <p data-ar="تواصل معي مباشرة عبر البريد الإلكتروني أو واتساب لمناقشة فكرتك وتحويلها إلى واقع آمن واحترافي." data-en="Reach out directly via email or WhatsApp to discuss your idea and turn it into a secure, professional reality.">تواصل معي مباشرة عبر البريد الإلكتروني أو واتساب لمناقشة فكرتك وتحويلها إلى واقع آمن واحترافي.</p>
+            
+            <div class="contact-buttons">
+                <a href="https://wa.me/message/VULDAFIEG3JTI1" target="_blank" class="btn" data-ar="تواصل عبر واتساب" data-en="Chat on WhatsApp">تواصل عبر واتساب</a>
+                <a href="mailto:rootaccess.cayber@gmail.com" class="btn-outline">rootaccess.cayber@gmail.com</a>
+                <a href="mailto:basharsaleh319@gmail.com" class="btn-outline">basharsaleh319@gmail.com</a>
+            </div>
+        </section>
+
+        <footer>
+            <p data-ar="جميع الحقوق محفوظة © 2026 | ROOT ACCESS " data-en="All Rights Reserved © 2026 | ROOT ACCESS ">جميع الحقوق محفوظة © 2026 | ROOT ACCESS - بشار صالح</p>
+        </footer>
+    </div>
+
+    <script>
+        let currentLang = 'ar';
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            const htmlTag = document.documentElement;
+            const toggleBtn = document.getElementById('langToggle');
+
+            htmlTag.setAttribute('lang', currentLang);
+            htmlTag.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+            toggleBtn.textContent = currentLang === 'ar' ? 'English' : 'العربية';
+
+            document.querySelectorAll('[data-ar]').forEach(el => {
+                el.textContent = el.getAttribute(`data-${currentLang}`);
+            });
+        }
+    </script>
+
+</body>
+</html>
